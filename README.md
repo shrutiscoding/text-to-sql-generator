@@ -56,8 +56,11 @@ text-to-sql-generator/
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
+├── evaluation_dataset.json
+├── evaluation_results.json
+├── evaluation_summary.json
 │
-└── notebooks/
+└── notebook/
     └── text_to_sql_slm_experiments.ipynb
 ```
 
@@ -66,7 +69,7 @@ text-to-sql-generator/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/text-to-sql-generator.git
+git clone https://github.com/shrutiscoding/text-to-sql-generator.git
 cd text-to-sql-generator
 ```
 
