@@ -11,13 +11,31 @@ The project uses Qwen3-0.6B, LangChain, vLLM, and SQLGlot to generate, validate,
 - Detect ambiguous user requests.
 - Identify unsupported columns.
 - Reject requests with missing database schemas.
+- Detect requests for tables that do not exist in the provided schema.
 - Generate structured JSON responses.
 - Validate SQL queries using SQLGlot.
 - Extract tables and conditions from generated SQL.
 - Display generated SQL and explanations using Streamlit.
 - Download generated SQL queries.
 - Restrict generated queries to SELECT statements.
-- Detect requests for tables that do not exist in the provided schema.
+
+## Application Screenshots
+
+### Main Application Interface
+
+![Text-to-SQL Generator Main UI](screenshots/main-ui.PNG)
+
+### SQL Generation
+
+![SQL Generation](screenshots/sql-generation.PNG)
+
+### SQL Validation
+
+![SQL Validation](screenshots/sql-validation.PNG)
+
+### Unknown Table Detection
+
+![Unknown Table Detection](screenshots/guardrail-error.PNG)
 
 ## Technology Stack
 
@@ -61,20 +79,26 @@ text-to-sql-generator/
 ├── evaluation_results.json
 ├── evaluation_summary.json
 │
+├── screenshots/
+│   ├── main-ui.png
+│   ├── sql-generation.png
+│   ├── sql-validation.png
+│   └── guardrail-error.png
+│
 └── notebook/
     └── text_to_sql_slm_experiments.ipynb
 ```
 
 ## Installation
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/shrutiscoding/text-to-sql-generator.git
 cd text-to-sql-generator
 ```
 
-Install dependencies:
+### 2. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -84,13 +108,13 @@ pip install -r requirements.txt
 
 The project uses Qwen3-0.6B served through vLLM.
 
-Install vLLM:
+### Install vLLM
 
 ```bash
 pip install vllm
 ```
 
-Start the model server:
+### Start the Model Server
 
 ```bash
 vllm serve Qwen/Qwen3-0.6B \
@@ -105,7 +129,7 @@ The application connects to the OpenAI-compatible endpoint:
 http://localhost:8000/v1
 ```
 
-Note: Model serving requires a compatible GPU environment and sufficient memory. Google Colab with a supported GPU can be used for experimentation.
+**Note:** Model serving requires a compatible GPU environment and sufficient memory. Google Colab with a supported GPU can be used for experimentation.
 
 ## Run the Application
 
@@ -156,7 +180,7 @@ SELECT * FROM users WHERE age > 25;
 
 ## Guardrails and Validation
 
-The project implements input and SQL validation checks.
+The project implements input guardrails and SQL validation checks.
 
 ### Input Guardrails
 
@@ -203,12 +227,14 @@ The project was evaluated using a dataset of 20 test cases covering:
 
 All 20 test cases passed the expected outcome checks and SQL validation checks.
 
-Evaluation artifacts:
+### Evaluation Artifacts
+
 - `evaluation_dataset.json`
 - `evaluation_results.json`
 - `evaluation_summary.json`
 
-Additional controlled tests:
+### Additional Controlled Tests
+
 - SQLite execution: 14/14 passed.
 - Manual semantic comparison: 14/14 passed.
 - Streamlit interface tests: 4/4 passed.
