@@ -93,7 +93,45 @@ def check_requested_columns(schema, question):
 
     return True, "Requested columns appear valid."
 
+# 4.5 Check requested table
+def normalize_table_name(name):
+    name = name.lower().strip()
 
+    if name.endswith("ies"):
+        return name[:-3] + "y"
+    elif name.endswith("es"):
+        return name[:-2]
+    elif name.endswith("s"):
+        return name[:-1]
+
+    return name
+
+
+def check_requested_table(schema, question):
+    table_names = list(schema.keys())
+
+    pattern = (
+        r"\b(?:show|list|get|find|display|count|retrieve)"
+        r"\s+(?:me\s+)?(?:all\s+|the\s+)?([a-z_]+)\b"
+    )
+
+    match = re.search(pattern, question.lower())
+
+    if not match:
+        return True, "No explicit table mismatch detected."
+
+    requested_table = match.group(1)
+
+    for table in table_names:
+        if normalize_table_name(requested_table) == normalize_table_name(table):
+            return True, "Requested table exists in the schema."
+
+    return False, (
+        f"Requested table '{requested_table}' does not exist "
+        "in the provided database schema."
+    )
+
+# 5. Input guardrails
 # 5. Input guardrails
 def check_request(schema, question):
 
@@ -125,11 +163,21 @@ def check_request(schema, question):
             "reason": column_message
         }
 
+    # Guardrail 4: Unknown requested table
+    table_check, table_message = check_requested_table(
+        schema, question
+    )
+
+    if not table_check:
+        return {
+            "allowed": False,
+            "reason": table_message
+        }
+
     return {
         "allowed": True,
         "reason": "Request passed all preliminary guardrails."
     }
-
 
 # 6. SQL validation
 def validate_sql(query, schema):
