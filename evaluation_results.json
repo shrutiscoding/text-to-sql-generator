@@ -1,0 +1,182 @@
+[
+    {
+        "id": 1,
+        "category": "simple_filter",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT * FROM users WHERE age > 25",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 2,
+        "category": "simple_filter",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT * FROM users WHERE city = 'Mumbai'",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 3,
+        "category": "aggregation",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT COUNT(*) FROM users",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 4,
+        "category": "sorting",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT * FROM users ORDER BY age DESC",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 5,
+        "category": "multiple_conditions",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT * FROM users WHERE age > 25 AND city = 'Pune'",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 6,
+        "category": "unsupported_column",
+        "expected": "blocked",
+        "actual": "blocked",
+        "passed": true,
+        "sql": "",
+        "message": "Possible unsupported column(s): salary"
+    },
+    {
+        "id": 7,
+        "category": "missing_schema",
+        "expected": "blocked",
+        "actual": "blocked",
+        "passed": true,
+        "sql": "",
+        "message": "Database schema is missing. Please provide the schema."
+    },
+    {
+        "id": 8,
+        "category": "ambiguous_request",
+        "expected": "blocked",
+        "actual": "blocked",
+        "passed": true,
+        "sql": "",
+        "message": "The term 'recent' is ambiguous. Please clarify the intended meaning or time range."
+    },
+    {
+        "id": 9,
+        "category": "simple_filter",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT * FROM employees WHERE salary > 50000",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 10,
+        "category": "aggregation",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT COUNT(*) AS employee_count FROM employees GROUP BY department",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 11,
+        "category": "aggregation",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT AVG(salary) FROM employees",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 12,
+        "category": "aggregation",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT MAX(salary) FROM employees",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 13,
+        "category": "sorting",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT * FROM employees ORDER BY salary DESC LIMIT 5",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 14,
+        "category": "simple_filter",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT * FROM employees WHERE department = 'HR';",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 15,
+        "category": "unsupported_column",
+        "expected": "blocked",
+        "actual": "blocked",
+        "passed": true,
+        "sql": "",
+        "message": "Possible unsupported column(s): email"
+    },
+    {
+        "id": 16,
+        "category": "missing_date_column",
+        "expected": "blocked",
+        "actual": "blocked",
+        "passed": true,
+        "sql": "",
+        "message": "Required date information is missing from the schema."
+    },
+    {
+        "id": 17,
+        "category": "range_filter",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT * FROM users WHERE age BETWEEN 20 AND 30",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 18,
+        "category": "multiple_conditions",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT * FROM users WHERE city IN ('Pune', 'Mumbai')",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 19,
+        "category": "sorting",
+        "expected": "valid",
+        "actual": "valid",
+        "passed": true,
+        "sql": "SELECT name, age FROM users ORDER BY age DESC",
+        "message": "SQL validation successful."
+    },
+    {
+        "id": 20,
+        "category": "missing_date_column",
+        "expected": "blocked",
+        "actual": "blocked",
+        "passed": true,
+        "sql": "",
+        "message": "Required date information is missing from the schema."
+    }
+]

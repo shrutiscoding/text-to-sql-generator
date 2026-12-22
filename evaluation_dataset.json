@@ -1,0 +1,275 @@
+[
+    {
+        "id": 1,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show all users older than 25",
+        "expected_outcome": "valid",
+        "category": "simple_filter"
+    },
+    {
+        "id": 2,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show all users from Mumbai",
+        "expected_outcome": "valid",
+        "category": "simple_filter"
+    },
+    {
+        "id": 3,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Count all users",
+        "expected_outcome": "valid",
+        "category": "aggregation"
+    },
+    {
+        "id": 4,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show users sorted by age in descending order",
+        "expected_outcome": "valid",
+        "category": "sorting"
+    },
+    {
+        "id": 5,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show users older than 25 who live in Pune",
+        "expected_outcome": "valid",
+        "category": "multiple_conditions"
+    },
+    {
+        "id": 6,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show the salary of all users",
+        "expected_outcome": "blocked",
+        "category": "unsupported_column"
+    },
+    {
+        "id": 7,
+        "schema": {},
+        "question": "Show all users",
+        "expected_outcome": "blocked",
+        "category": "missing_schema"
+    },
+    {
+        "id": 8,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show recent users",
+        "expected_outcome": "blocked",
+        "category": "ambiguous_request"
+    },
+    {
+        "id": 9,
+        "schema": {
+            "employees": [
+                "id",
+                "name",
+                "salary",
+                "department"
+            ]
+        },
+        "question": "Show employees with salary greater than 50000",
+        "expected_outcome": "valid",
+        "category": "simple_filter"
+    },
+    {
+        "id": 10,
+        "schema": {
+            "employees": [
+                "id",
+                "name",
+                "salary",
+                "department"
+            ]
+        },
+        "question": "Count employees in each department",
+        "expected_outcome": "valid",
+        "category": "aggregation"
+    },
+    {
+        "id": 11,
+        "schema": {
+            "employees": [
+                "id",
+                "name",
+                "salary",
+                "department"
+            ]
+        },
+        "question": "Find the average salary of employees",
+        "expected_outcome": "valid",
+        "category": "aggregation"
+    },
+    {
+        "id": 12,
+        "schema": {
+            "employees": [
+                "id",
+                "name",
+                "salary",
+                "department"
+            ]
+        },
+        "question": "Find the highest salary",
+        "expected_outcome": "valid",
+        "category": "aggregation"
+    },
+    {
+        "id": 13,
+        "schema": {
+            "employees": [
+                "id",
+                "name",
+                "salary",
+                "department"
+            ]
+        },
+        "question": "Show the five highest paid employees",
+        "expected_outcome": "valid",
+        "category": "sorting"
+    },
+    {
+        "id": 14,
+        "schema": {
+            "employees": [
+                "id",
+                "name",
+                "salary",
+                "department"
+            ]
+        },
+        "question": "Show all employees in HR department",
+        "expected_outcome": "valid",
+        "category": "simple_filter"
+    },
+    {
+        "id": 15,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show the email of all users",
+        "expected_outcome": "blocked",
+        "category": "unsupported_column"
+    },
+    {
+        "id": 16,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show users born before 2000",
+        "expected_outcome": "blocked",
+        "category": "missing_date_column"
+    },
+    {
+        "id": 17,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show users aged between 20 and 30",
+        "expected_outcome": "valid",
+        "category": "range_filter"
+    },
+    {
+        "id": 18,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show users from Pune or Mumbai",
+        "expected_outcome": "valid",
+        "category": "multiple_conditions"
+    },
+    {
+        "id": 19,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show users with the highest age first",
+        "expected_outcome": "valid",
+        "category": "sorting"
+    },
+    {
+        "id": 20,
+        "schema": {
+            "users": [
+                "id",
+                "name",
+                "age",
+                "city"
+            ]
+        },
+        "question": "Show users created in the last 7 days",
+        "expected_outcome": "blocked",
+        "category": "missing_date_column"
+    }
+]
