@@ -17,6 +17,7 @@ The project uses Qwen3-0.6B, LangChain, vLLM, and SQLGlot to generate, validate,
 - Display generated SQL and explanations using Streamlit.
 - Download generated SQL queries.
 - Restrict generated queries to SELECT statements.
+- Detect requests for tables that do not exist in the provided schema.
 
 ## Technology Stack
 
@@ -38,7 +39,7 @@ The project uses Qwen3-0.6B, LangChain, vLLM, and SQLGlot to generate, validate,
 The application follows these steps:
 
 1. **User Input:** User provides a database schema and natural language question.
-2. **Input Guardrails:** Checks for missing schemas, ambiguous terms, and unsupported columns.
+2. **Input Guardrails:** Checks for missing schemas, ambiguous terms, unsupported columns, and unknown requested tables.
 3. **Prompt Engineering:** LangChain prepares the schema and question for the language model.
 4. **SQL Generation:** Qwen3-0.6B generates a structured response.
 5. **Output Parsing:** JSON parsing and Pydantic validate the response structure.
@@ -162,6 +163,7 @@ The project implements input and SQL validation checks.
 - Rejects requests when the schema is missing.
 - Detects ambiguous terms such as recent and latest.
 - Identifies potentially unsupported columns.
+- Detects requests for tables that do not exist in the provided schema.
 - Prevents SQL generation when input requirements are not satisfied.
 
 ### SQL Validation
